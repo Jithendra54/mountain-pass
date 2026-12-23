@@ -1,12 +1,12 @@
-# STRADA — Passo Sera (recreation)
+# Mountain Pass
 
-A browser driving game reverse-engineered from **[STRADA — Passo Sera](https://strada-passo-sera.lexn8.chatgpt.site/)** and rebuilt with [Three.js](https://threejs.org/).
-
-> ⚠️ Note: The original game streams its car/scenery data as private binary bundles (`.car`, `.bin`) that could not be downloaded from this environment. This is a faithful **procedural recreation** — same concept, controls, and feel — with geometry generated in code rather than the original binary assets.
+A browser driving game built with [Three.js](https://threejs.org/).
 
 ## Play
 
-Open `index.html` in a modern browser, or serve the folder (e.g. `npx serve` / `python -m http.server`).
+**Play online:** https://jithendra54.github.io/strada-passo-sera/
+
+Or open `index.html` in a modern browser, or serve the folder (e.g. `npx serve` / `python -m http.server`).
 
 ## Controls
 
@@ -35,5 +35,4 @@ js/game.js        # Game engine: Three.js renderer, car physics, road, scenery
 
 ## Credits
 
-Original concept, name, and visual identity: **STRADA — Passo Sera** (lexn8).  
 Three.js is MIT licensed (three.js authors).

@@ -1,6 +1,5 @@
-/*! STRADA — Passo Sera (recreation)
- * A Three.js driving game inspired by the original STRADA.
- * Controls: W drive | A/D steer | S brake | C camera | Esc menu
+/*! Mountain Pass
+ * A Three.js driving game
  */
 
 import * as THREE from "three";
@@ -100,7 +99,7 @@ function main() {
   });
 
   // Expose for console debugging
-  window.__strada = { getCar: () => car, getRoad: () => road };
+  window.__mountainPass = { getCar: () => car, getRoad: () => road };
 }
 
 function onResize() {
