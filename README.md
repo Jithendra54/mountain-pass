@@ -4,7 +4,7 @@ A browser driving game built with [Three.js](https://threejs.org/).
 
 ## Play
 
-**Play online:** https://jithendra54.github.io/strada-passo-sera/
+**Play online:** https://jithendra54.github.io/mountain-pass/
 
 Or open `index.html` in a modern browser, or serve the folder (e.g. `npx serve` / `python -m http.server`).
 
