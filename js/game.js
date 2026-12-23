@@ -3,7 +3,6 @@
  */
 
 import * as THREE from "three";
-import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 
 // ---------------------------------------------------------------------------
 // Constants / tuning
@@ -34,6 +33,19 @@ let lastTime = 0;
 // ---------------------------------------------------------------------------
 // Entry
 // ---------------------------------------------------------------------------
+window.addEventListener("error", (e) => {
+  console.error("Game error:", e.message);
+  const load = document.getElementById("load");
+  if (load) {
+    load.hidden = true;
+  }
+  const overlay = document.getElementById("overlay");
+  if (overlay) {
+    overlay.hidden = false;
+    overlay.innerHTML = "<div style='padding:24px;color:#ff6b6b;background:#161d1d;border:1px solid #ff6b6b;border-radius:10px;max-width:340px;margin:40px auto;text-align:center;'><strong>Game failed to load</strong><br><small style='color:#9aa0a6'>" + (e.message || "Unknown error") + "</small><br><button onclick='location.reload()' style='margin-top:12px;padding:8px 16px;background:#ff6b6b;color:#000;border:none;border-radius:4px;cursor:pointer'>Reload</button></div>";
+  }
+});
+
 function main() {
   const canvas = document.getElementById("world");
   renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
@@ -79,6 +91,7 @@ function main() {
     setTimeout(() => {
       document.getElementById("load").hidden = true;
       document.getElementById("overlay").hidden = true;
+      document.getElementById("hud").hidden = false;
       physics = new Physics();
       road = new Road();
       scenery = new Scenery();
@@ -560,7 +573,7 @@ class Road {
     geometry.rotateX(-Math.PI / 2);
     geometry.translate(0, 0.02, -ROAD_SEGMENT_LEN * segCount / 2);
     const material = new THREE.MeshStandardMaterial({
-      color: 0x1a2222,
+      color: 0x3a4444,
       roughness: 0.9,
       metalness: 0.1,
     });
