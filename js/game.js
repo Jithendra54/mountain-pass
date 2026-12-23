@@ -571,7 +571,7 @@ class Road {
     this.segCount = 200;
     const geometry = new THREE.PlaneGeometry(ROAD_WIDTH * 1.6, ROAD_SEGMENT_LEN * this.segCount);
     geometry.rotateX(-Math.PI / 2);
-    geometry.translate(0, 0.02, -ROAD_SEGMENT_LEN * segCount / 2);
+    geometry.translate(0, 0.02, -ROAD_SEGMENT_LEN * this.segCount / 2);
     const material = new THREE.MeshStandardMaterial({
       color: 0x3a4444,
       roughness: 0.9,
@@ -585,7 +585,7 @@ class Road {
     const markGeo = new THREE.PlaneGeometry(0.35, 8);
     const markMat = new THREE.MeshBasicMaterial({ color: 0xf4f4ed });
     this.marks = [];
-    for (let i = 0; i < segCount * 12; i++) {
+    for (let i = 0; i < this.segCount * 12; i++) {
       const m = new THREE.Mesh(markGeo, markMat);
       m.position.set(0, 0.03, -i * 20);
       this.mesh.add(m);
@@ -594,11 +594,11 @@ class Road {
 
     // Guardrails sides
     const railMat = new THREE.MeshStandardMaterial({ color: 0x8a9494, roughness: 0.6 });
-    const railGeo = new THREE.CylinderGeometry(0.12, 0.12, ROAD_SEGMENT_LEN * segCount);
+    const railGeo = new THREE.CylinderGeometry(0.12, 0.12, ROAD_SEGMENT_LEN * this.segCount);
     railGeo.rotateX(Math.PI / 2);
     for (const sx of [-ROAD_WIDTH * 0.62, ROAD_WIDTH * 0.62]) {
       const r = new THREE.Mesh(railGeo, railMat);
-      r.position.set(sx, 0.9, -ROAD_SEGMENT_LEN * segCount / 2);
+      r.position.set(sx, 0.9, -ROAD_SEGMENT_LEN * this.segCount / 2);
       r.receiveShadow = true;
       this.mesh.add(r);
     }
