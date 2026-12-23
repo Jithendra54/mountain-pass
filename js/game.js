@@ -125,7 +125,7 @@ const KEYS = {};
 function onKeyDown(e) {
   KEYS[e.code] = true;
   if (e.code === "Escape") menu.togglePause();
-  if (e.code === "KeyC" && !menu.isPaused()) car.cycleCamera();
+  if (e.code === "KeyC" && car && !menu.isPaused()) car.cycleCamera();
 }
 function onKeyUp(e) {
   KEYS[e.code] = false;
@@ -568,8 +568,8 @@ class Road {
     scene.add(this.mesh);
 
     // Road surface geometry (long strip)
-    const segCount = 200;
-    const geometry = new THREE.PlaneGeometry(ROAD_WIDTH * 1.6, ROAD_SEGMENT_LEN * segCount);
+    this.segCount = 200;
+    const geometry = new THREE.PlaneGeometry(ROAD_WIDTH * 1.6, ROAD_SEGMENT_LEN * this.segCount);
     geometry.rotateX(-Math.PI / 2);
     geometry.translate(0, 0.02, -ROAD_SEGMENT_LEN * segCount / 2);
     const material = new THREE.MeshStandardMaterial({
@@ -616,7 +616,7 @@ class Road {
   update(carZ) {
     // Scroll road so it always extends ahead of the car.
     // The plane is centered; we move it so car stays near middle z-wise.
-    const wrap = ROAD_SEGMENT_LEN * segCount; // length of plane
+    const wrap = ROAD_SEGMENT_LEN * this.segCount; // length of plane
     // Keep surface centered around car position
     const targetZ = -carZ - wrap / 2;
     const diff = targetZ - this.surface.position.z;
